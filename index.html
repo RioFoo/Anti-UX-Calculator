@@ -7,7 +7,31 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="console">
+  <!-- Pre-Start Fun Challenge Screen -->
+  <section id="start-screen" class="start-screen" aria-labelledby="start-title">
+    <div class="start-card">
+      <div class="start-head">
+        <span class="brand-dot">TACTILE // 01</span>
+        <span class="modal-tag">Fun Challenge</span>
+      </div>
+      <h1 id="start-title" class="start-title">Think You Can Do Simple Math?</h1>
+      <p class="start-sub">This precision calculator looks clean—until you try to use it. Read the rules and accept the challenge:</p>
+
+      <ul class="modal-rules">
+        <li><strong>Multi-Tap Digits:</strong> Click digit <strong>N</strong> exactly <strong>N times</strong> to type it (e.g. click <strong>5</strong> five times, <strong>0</strong> ten times). Click counts stay hidden.</li>
+        <li><strong>Swapping Signs:</strong> Operators (<strong>+ − × ÷</strong>) swap positions silently every <strong>2 seconds</strong>.</li>
+        <li><strong>Evasive AC &amp; =:</strong> <strong>AC</strong> and <strong>=</strong> stay still until your cursor tries to click them, then dodge for <strong>5–12 seconds</strong> (random) before unlocking.</li>
+      </ul>
+
+      <button type="button" id="btn-start-challenge" class="start-btn">
+        <span>Start Challenge</span>
+        <span class="start-arrow">→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Calculator Console (Revealed after Start) -->
+  <main id="main-console" class="console" hidden>
     <!-- Left OLED Display Deck -->
     <section class="deck-left">
       <div class="brand">
@@ -64,23 +88,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Opening Pop-up Instructions Modal -->
-  <div id="intro-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <div class="modal-head">
-        <span class="modal-tag">Quick Start Notice</span>
-        <button type="button" id="modal-close" class="modal-close" aria-label="Close">×</button>
-      </div>
-      <h2 id="modal-title" class="modal-title">How TACTILE // 01 Works</h2>
-      <ul class="modal-rules">
-        <li><strong>Multi-Tap Digits:</strong> Click digit <strong>N</strong> exactly <strong>N times</strong> to type it (e.g. click <strong>5</strong> five times, <strong>0</strong> ten times). Click counts stay hidden.</li>
-        <li><strong>Swapping Signs:</strong> Operators (<strong>+ − × ÷</strong>) swap positions silently every <strong>2 seconds</strong>.</li>
-        <li><strong>Evasive AC &amp; =:</strong> <strong>AC</strong> and <strong>=</strong> stay still until your cursor tries to click them, then dodge for <strong>5–12 seconds</strong> (random) before unlocking.</li>
-      </ul>
-      <button type="button" id="modal-start" class="modal-cta">Got It — Start Calculating</button>
-    </div>
-  </div>
 
   <script src="script.js"></script>
 </body>

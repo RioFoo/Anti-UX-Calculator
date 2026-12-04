@@ -234,38 +234,45 @@ body {
   z-index: 20;
 }
 
-/* Opening Pop-up Guide Modal */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(10, 12, 16, 0.78);
-  backdrop-filter: blur(4px);
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  z-index: 100;
-}
-
-.modal-backdrop[hidden] {
+.console[hidden],
+.start-screen[hidden] {
   display: none;
 }
 
-.modal-card {
-  width: 100%;
-  max-width: 440px;
-  background: var(--chassis);
-  border-radius: 20px;
-  padding: 22px;
-  border: 1px solid #ffffff;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-  animation: popIn 0.22s ease-out;
+.console.is-entering {
+  animation: consoleReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.modal-head {
+/* Pre-Start Fun Challenge Card */
+.start-screen {
+  width: 100%;
+  max-width: 470px;
+}
+
+.start-card {
+  background: var(--chassis);
+  border-radius: 24px;
+  padding: 26px;
+  border: 1px solid #ffffff;
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.55),
+    inset 0 -4px 0 var(--chassis-edge);
+  animation: popIn 0.3s ease-out;
+}
+
+.start-screen.is-launching .start-card {
+  animation: cardLaunch 0.48s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.start-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
 }
 
 .modal-tag {
@@ -275,30 +282,26 @@ body {
   text-transform: uppercase;
   color: #ffffff;
   background: var(--accent);
-  padding: 4px 8px;
+  padding: 4px 10px;
   border-radius: 99px;
 }
 
-.modal-close {
-  border: none;
-  background: #e4e1d9;
-  color: var(--ink);
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
+.start-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
-.modal-title {
-  margin: 0 0 10px;
-  font-size: 20px;
-  font-weight: 700;
+.start-sub {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .modal-rules {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   padding: 14px 16px 14px 28px;
   background: #e4e1d9;
   border-radius: 14px;
@@ -309,23 +312,62 @@ body {
   line-height: 1.45;
 }
 
-.modal-cta {
+.start-btn {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   border: none;
-  border-radius: 12px;
-  padding: 13px;
-  font-size: 14px;
+  border-radius: 14px;
+  padding: 15px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  background: var(--key-dark);
+  background: var(--accent);
   color: #ffffff;
   cursor: pointer;
-  box-shadow: 0 3px 0 #090a0d;
+  box-shadow: 0 4px 0 #c2410c;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
-.modal-cta:hover {
-  background: #2b303a;
+.start-btn:hover {
+  background: #f4511e;
+  transform: translateY(-2px);
+}
+
+.start-btn:hover .start-arrow {
+  transform: translateX(5px);
+}
+
+.start-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #c2410c;
+}
+
+.start-arrow {
+  font-size: 18px;
+  transition: transform 0.2s ease;
+}
+
+/* Expanding pulse ring effect on Start click */
+.start-btn::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.start-screen.is-launching .start-btn::after {
+  animation: burstRipple 0.48s ease-out forwards;
 }
 
 @keyframes popIn {
@@ -336,6 +378,48 @@ body {
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes burstRipple {
+  0% {
+    transform: scale(0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(18);
+    opacity: 0;
+  }
+}
+
+@keyframes cardLaunch {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateY(-22px);
+  }
+}
+
+@keyframes consoleReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(22px);
+    box-shadow: 0 0 0 rgba(255, 87, 34, 0);
+  }
+  60% {
+    box-shadow: 0 0 40px rgba(255, 87, 34, 0.35), 0 28px 60px rgba(0, 0, 0, 0.55);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), inset 0 -4px 0 var(--chassis-edge);
   }
 }
 

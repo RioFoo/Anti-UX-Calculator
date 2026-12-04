@@ -3,7 +3,9 @@ const oledStatus = document.getElementById("oled-status");
 const clearBtn = document.getElementById("btn-clear");
 const equalsBtn = document.getElementById("btn-equals");
 const opButtons = Array.from(document.querySelectorAll(".key-op"));
-const introModal = document.getElementById("intro-modal");
+const startScreen = document.getElementById("start-screen");
+const startBtn = document.getElementById("btn-start-challenge");
+const mainConsole = document.getElementById("main-console");
 
 const OP_SYMBOLS = { "+": "+", "-": "−", "*": "×", "/": "÷" };
 
@@ -245,8 +247,24 @@ function swapOperators() {
   });
 }
 
-function closeIntroModal() {
-  introModal.hidden = true;
+let swapTimerId = null;
+
+function launchChallenge() {
+  if (startScreen.classList.contains("is-launching")) return;
+
+  startBtn.disabled = true;
+  startScreen.classList.add("is-launching");
+
+  // Wait for launch ripple & card exit animation, then reveal calculator
+  setTimeout(() => {
+    startScreen.hidden = true;
+    mainConsole.hidden = false;
+    mainConsole.classList.add("is-entering");
+
+    if (!swapTimerId) {
+      swapTimerId = setInterval(swapOperators, 2000);
+    }
+  }, 460);
 }
 
 // Event bindings
@@ -263,13 +281,4 @@ document.getElementById("btn-dot").addEventListener("click", handleDotClick);
 makeEvasive(clearBtn, clearExpression);
 makeEvasive(equalsBtn, solveExpression);
 
-setInterval(swapOperators, 2000);
-
-document.getElementById("modal-close").addEventListener("click", closeIntroModal);
-document.getElementById("modal-start").addEventListener("click", closeIntroModal);
-introModal.addEventListener("click", (e) => {
-  if (e.target === introModal) closeIntroModal();
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !introModal.hidden) closeIntroModal();
-});
+startBtn.addEventListener("click", launchChallenge);
