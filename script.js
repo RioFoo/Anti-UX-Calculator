@@ -127,13 +127,30 @@ function clearExpression() {
   updateDisplay("0");
 }
 
-// Dodge cursor for a random 5s..12s window when user tries to click AC or =
+// Dodge cursor for a random 5s..12s window while cursor tries to point/click AC or =
 function makeEvasive(btn, onConfirmClick) {
   const state = {
     phase: "armed", // "armed" -> "evading" -> "unlocked"
     lastX: 0,
     lastY: 0
   };
+
+  function resetPosition() {
+    if (state.lastX === 0 && state.lastY === 0) return;
+    state.lastX = 0;
+    state.lastY = 0;
+    btn.classList.remove("is-evading");
+    btn.style.transform = "";
+  }
+
+  function isPointInRect(x, y, rect, pad = 6) {
+    return (
+      x >= rect.left - pad &&
+      x <= rect.right + pad &&
+      y >= rect.top - pad &&
+      y <= rect.bottom + pad
+    );
+  }
 
   function jumpAway() {
     let nextX, nextY, dist;
@@ -145,6 +162,7 @@ function makeEvasive(btn, onConfirmClick) {
 
     state.lastX = nextX;
     state.lastY = nextY;
+    btn.classList.add("is-evading");
     btn.style.transform = `translate(${nextX}px, ${nextY}px)`;
   }
 
@@ -155,21 +173,42 @@ function makeEvasive(btn, onConfirmClick) {
 
     if (state.phase === "armed") {
       state.phase = "evading";
-      btn.classList.add("is-evading");
 
       // Random 5 to 12 seconds before allowing the click
       const duration = 5000 + Math.random() * 7000;
       setTimeout(() => {
         state.phase = "unlocked";
-        state.lastX = 0;
-        state.lastY = 0;
-        btn.classList.remove("is-evading");
-        btn.style.transform = "";
+        resetPosition();
       }, duration);
     }
 
     jumpAway();
   }
+
+  // Return button to normal position as soon as cursor leaves both button & resting spot
+  document.addEventListener("pointermove", (e) => {
+    if (state.phase !== "evading" || (state.lastX === 0 && state.lastY === 0)) return;
+
+    const currentRect = btn.getBoundingClientRect();
+    const restingRect = {
+      left: currentRect.left - state.lastX,
+      right: currentRect.right - state.lastX,
+      top: currentRect.top - state.lastY,
+      bottom: currentRect.bottom - state.lastY
+    };
+
+    const chasingButton = isPointInRect(e.clientX, e.clientY, currentRect);
+    const overRestingSlot = isPointInRect(e.clientX, e.clientY, restingRect);
+
+    if (!chasingButton && !overRestingSlot) {
+      resetPosition();
+    }
+  });
+
+  document.addEventListener("mouseleave", resetPosition);
+  document.addEventListener("pointerdown", (e) => {
+    if (e.target !== btn) resetPosition();
+  });
 
   btn.addEventListener("pointerenter", triggerEvasion);
   btn.addEventListener("pointerdown", (e) => {
