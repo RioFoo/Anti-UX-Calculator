@@ -35,8 +35,7 @@
 | :--- | :--- | :--- |
 | **Multi-Tap Digit Entry** | Click any digit `N` exactly **`N` times** to input it (`0` requires **10** clicks). | Progress counters are completely hidden. |
 | **Silent Operator Shuffle** | `+`, `−`, `×`, and `÷` rotate positions every **2 seconds**. | No countdown or swap indicator is displayed. |
-| **Swapping Action Keys** | `AC` and `=` trade slots every **2 seconds**. | Visual labels and behaviors stay synced. |
-| **Evasive `AC` & `=`** | Hovering or clicking `AC` / `=` triggers cursor evasion for **5–12 seconds** (random). | Darts away until the timer unlocks the button. |
+| **Evasive `AC` & `=`** | Stay stationary until the cursor approaches/clicks, then dodge for **5–12 seconds** (random). | Darts away until the timer unlocks the button. |
 | **Quick-Start Notice** | Opens automatically on page load to brief users on the rules. | Dismissible via CTA, `×`, backdrop click, or `Esc`. |
 
 ---
@@ -56,7 +55,8 @@ stateDiagram-v2
 
 ### Key Implementation Details
 
-- **Drop-Free Swapping (`swapControls`)**: Operators mutate `dataset.op` and `textContent` in place rather than moving DOM nodes, and `AC` / `=` swap via CSS `order`. Event listeners remain attached so clicks are never lost mid-swap.
+- **Drop-Free Swapping (`swapOperators`)**: Operators mutate `dataset.op` and `textContent` in place rather than moving DOM nodes, so event listeners remain attached and clicks are never lost mid-swap.
+- **Cursor-Triggered Evasion (`makeEvasive`)**: `AC` and `=` stay stationary until the cursor attempts to hover or click them (`pointerenter` / `pointerdown` / `click`), then jump at least `75px` away for a random `5s–12s` window.
 - **Safe Evaluation (`solveExpression`)**: Trailing operators are stripped and expressions are validated against a strict numeric/operator pattern before computing results (formatted up to 8 decimal places, with `UNDEFINED` on division by zero).
 - **Accessible Modal Dismissal**: `#intro-modal` supports button close, backdrop click, and `Escape` key dismissal.
 

@@ -10,7 +10,6 @@ const OP_SYMBOLS = { "+": "+", "-": "−", "*": "×", "/": "÷" };
 let expression = "";
 let justSolved = false;
 const clickCounts = {};
-let actionsSwapped = false;
 
 function updateDisplay(text) {
   if (!text) {
@@ -188,8 +187,8 @@ function makeEvasive(btn, onConfirmClick) {
   });
 }
 
-// Swap operators and swap AC / = positions every 2 seconds without dropping events
-function swapControls() {
+// Swap operator signs every 2 seconds without dropping events
+function swapOperators() {
   const ops = opButtons.map((btn) => btn.dataset.op);
   const before = ops.join("");
 
@@ -205,10 +204,6 @@ function swapControls() {
     btn.dataset.op = op;
     btn.textContent = OP_SYMBOLS[op];
   });
-
-  actionsSwapped = !actionsSwapped;
-  clearBtn.style.order = actionsSwapped ? "2" : "1";
-  equalsBtn.style.order = actionsSwapped ? "1" : "2";
 }
 
 function closeIntroModal() {
@@ -229,7 +224,7 @@ document.getElementById("btn-dot").addEventListener("click", handleDotClick);
 makeEvasive(clearBtn, clearExpression);
 makeEvasive(equalsBtn, solveExpression);
 
-setInterval(swapControls, 2000);
+setInterval(swapOperators, 2000);
 
 document.getElementById("modal-close").addEventListener("click", closeIntroModal);
 document.getElementById("modal-start").addEventListener("click", closeIntroModal);
