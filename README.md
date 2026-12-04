@@ -6,7 +6,7 @@
 
 **A sleek, hardware-inspired web calculator engineered to look effortless while actively resisting human input.**
 
-[![HTML5](https://img.shields.io/badge/HTML5-Single%20File-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#project-structure)
+[![HTML5](https://img.shields.io/badge/HTML5-Semantic%20Markup-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#project-structure)
 [![CSS3](https://img.shields.io/badge/CSS3-Dual%20Deck%20UI-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#design-system)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla%20ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111317)](#how-it-works)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-34D399?style=for-the-badge)](#getting-started)
@@ -85,7 +85,9 @@ Then visit `http://localhost:8000`.
 Difficult-webpage/
 ├── assets/
 │   └── banner.svg      # Vector header artwork for documentation
-├── index.html          # Complete single-file app (HTML, CSS, Vanilla JS)
+├── index.html          # Semantic HTML layout and quick-start modal
+├── style.css           # Dual-deck console theme and modal styles
+├── script.js           # Multi-tap, swapping, evasion, and math logic
 ├── LICENSE             # MIT License
 ├── .gitignore          # Standard OS & editor ignores
 └── README.md           # Project documentation
