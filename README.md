@@ -1,19 +1,19 @@
 <div align="center">
 
-![TACTILE // 01 Banner](assets/banner.svg)
+![Anti-UX Calculator Banner](assets/banner.svg)
 
-# TACTILE // 01 — Precision Anti-UX Calculator
+# Anti-UX Calculator
 
 **A dual-deck, hardware-inspired web calculator built for the *Worst UI Design Competition* — combining studio-grade industrial aesthetics with intentionally hostile interaction mechanics and 100% accurate math.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-34D399?style=for-the-badge&logo=github&logoColor=white)](https://riofoo.github.io/Difficult-webpage/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-34D399?style=for-the-badge&logo=github&logoColor=white)](https://riofoo.github.io/Anti-UX-Calculator/)
 [![HTML5](https://img.shields.io/badge/HTML5-Semantic%20Markup-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#project-structure)
 [![CSS3](https://img.shields.io/badge/CSS3-Dual%20Deck%20Grid-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#design-system)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla%20ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111317)](#architecture--mechanics)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-34D399?style=for-the-badge)](#getting-started)
 [![License: MIT](https://img.shields.io/badge/License-MIT-FF5722?style=for-the-badge)](LICENSE)
 
-[Live Demo](https://riofoo.github.io/Difficult-webpage/) • [Overview](#overview) • [Interaction Rules](#interaction-rules) • [Architecture](#architecture--mechanics) • [Design System](#design-system) • [Getting Started](#getting-started) • [Project Structure](#project-structure)
+[Live Demo](https://riofoo.github.io/Anti-UX-Calculator/) • [Overview](#overview) • [Interaction Rules](#interaction-rules) • [Architecture](#architecture--mechanics) • [Design System](#design-system) • [Getting Started](#getting-started) • [Project Structure](#project-structure)
 
 </div>
 
@@ -22,7 +22,7 @@
 ## Overview
 
 > [!NOTE]
-> Most "bad UI" submissions rely on clashing colors and broken layouts. **TACTILE // 01** takes the opposite approach: it looks like a refined precision instrument, welcomes users with a clean quick-start modal, and quietly enforces four deterministic usability traps—while solving every valid expression accurately.
+> Most "bad UI" submissions rely on clashing colors and broken layouts. **Anti-UX Calculator** takes the opposite approach: it looks like a refined precision instrument, welcomes users with a challenge briefing screen, and quietly enforces deterministic usability traps—while solving every valid expression accurately.
 
 - **Zero external libraries or build steps** — pure HTML, CSS, and Vanilla JS.
 - **Responsive dual-deck layout** — switches from a two-column hardware console to a single-column layout below `620px`.
@@ -84,8 +84,8 @@ stateDiagram-v2
 ### Run Locally
 
 ```bash
-git clone https://github.com/RioFoo/Difficult-webpage.git
-cd Difficult-webpage
+git clone https://github.com/RioFoo/Anti-UX-Calculator.git
+cd Anti-UX-Calculator
 ```
 
 Open `index.html` directly in your browser, or serve it locally:
@@ -100,10 +100,10 @@ python -m http.server 8000
 ## Project Structure
 
 ```text
-Difficult-webpage/
+Anti-UX-Calculator/
 ├── assets/
 │   └── banner.svg      # Vector header artwork
-├── index.html          # Dual-deck HTML structure & quick-start modal
+├── index.html          # Dual-deck HTML structure & challenge intro screen
 ├── style.css           # Hardware console theme, responsive grid & animations
 ├── script.js           # Multi-tap logic, 2s swaps, 5–12s evasion & math engine
 ├── .gitignore          # OS and editor exclusions

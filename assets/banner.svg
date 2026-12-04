@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="TACTILE // 01 — Precision Anti-UX Calculator">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Anti-UX Calculator">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#1b2028"/>
@@ -16,9 +16,9 @@
 
   <!-- Left Content Column -->
   <circle cx="70" cy="70" r="6" fill="#ff5722"/>
-  <text x="88" y="75" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="2.5">TACTILE // 01  •  DIFFICULT WEBPAGE</text>
+  <text x="88" y="75" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="2.5">ANTI-UX CALCULATOR  •  PRECISION EDITION</text>
 
-  <text x="64" y="138" fill="#f8fafc" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700">Precision Anti-UX Calculator</text>
+  <text x="64" y="138" fill="#f8fafc" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700">Anti-UX Calculator</text>
   <text x="64" y="178" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" font-weight="600">Accurate math engine. Hostile ergonomics.</text>
 
   <!-- Feature Pills -->
