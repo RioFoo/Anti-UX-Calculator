@@ -6,13 +6,14 @@
 
 **A dual-deck, hardware-inspired web calculator built for the *Worst UI Design Competition* — combining studio-grade industrial aesthetics with intentionally hostile interaction mechanics and 100% accurate math.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-34D399?style=for-the-badge&logo=github&logoColor=white)](https://riofoo.github.io/Difficult-webpage/)
 [![HTML5](https://img.shields.io/badge/HTML5-Semantic%20Markup-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#project-structure)
 [![CSS3](https://img.shields.io/badge/CSS3-Dual%20Deck%20Grid-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#design-system)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla%20ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111317)](#architecture--mechanics)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-34D399?style=for-the-badge)](#getting-started)
 [![License: MIT](https://img.shields.io/badge/License-MIT-FF5722?style=for-the-badge)](LICENSE)
 
-[Overview](#overview) • [Interaction Rules](#interaction-rules) • [Architecture](#architecture--mechanics) • [Design System](#design-system) • [Getting Started](#getting-started) • [Project Structure](#project-structure)
+[Live Demo](https://riofoo.github.io/Difficult-webpage/) • [Overview](#overview) • [Interaction Rules](#interaction-rules) • [Architecture](#architecture--mechanics) • [Design System](#design-system) • [Getting Started](#getting-started) • [Project Structure](#project-structure)
 
 </div>
 
@@ -106,6 +107,7 @@ Difficult-webpage/
 ├── style.css           # Hardware console theme, responsive grid & animations
 ├── script.js           # Multi-tap logic, 2s swaps, 5–12s evasion & math engine
 ├── .gitignore          # OS and editor exclusions
+├── .nojekyll           # Serves static files directly on GitHub Pages
 ├── LICENSE             # MIT License
 └── README.md           # Project documentation
 ```
