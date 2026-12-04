@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TACTILE-01 // Precision Calculator</title>
+  <style>
+    :root {
+      --bg: #111317;
+      --chassis: #efede8;
+      --chassis-edge: #d6d3cb;
+      --screen: #0d1014;
+      --ink: #181a1f;
+      --muted: #6b7280;
+      --accent: #ff5722;
+      --mint: #34d399;
+      --key-bg: #ffffff;
+      --key-dark: #1d2026;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #1d2129, var(--bg));
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+    }
+
+    .console {
+      width: 100%;
+      max-width: 680px;
+      background: var(--chassis);
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid #ffffff;
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.55),
+        inset 0 -4px 0 var(--chassis-edge);
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 22px;
+    }
+
+    .deck-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .brand-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+    }
+
+    .brand-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .oled {
+      background: var(--screen);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .oled-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .oled-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 32px;
+      font-weight: 600;
+      text-align: right;
+      word-break: break-all;
+      font-variant-numeric: tabular-nums;
+      color: var(--mint);
+      margin-top: 10px;
+    }
+
+    .spec-strip {
+      background: #e4e1d9;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .deck-right {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 12px;
+    }
+
+    .pad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .action-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .op-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px;
+      background: #e4e1d9;
+      border-radius: 16px;
+    }
+
+    .rail-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-align: center;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .op-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .key {
+      position: relative;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 8px;
+      font-size: 18px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      background: var(--key-bg);
+      color: var(--ink);
+      box-shadow: 0 3px 0 #cbc7be;
+      transition: transform 0.08s ease-out, box-shadow 0.08s ease, background 0.15s ease;
+      user-select: none;
+    }
+
+    .key:hover {
+      background: #fafafa;
+    }
+
+    .key:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #cbc7be;
+    }
+
+    .key-zero {
+      grid-column: span 2;
+    }
+
+    .key-op {
+      flex: 1;
+      background: var(--key-dark);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #090a0d;
+      font-size: 20px;
+    }
+
+    .key-op:hover {
+      background: #2b303a;
+    }
+
+    .key-clear {
+      background: #fee2e2;
+      color: #b91c1c;
+      box-shadow: 0 3px 0 #fca5a5;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+    }
+
+    .key-clear:hover {
+      background: #fecaca;
+    }
+
+    .key-equals {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #c2410c;
+      font-size: 20px;
+    }
+
+    .key-equals:hover {
+      background: #f4511e;
+    }
+
+    .is-evading {
+      z-index: 20;
+    }
+
+    /* Opening Pop-up Guide Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 16, 0.78);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--chassis);
+      border-radius: 20px;
+      padding: 22px;
+      border: 1px solid #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      animation: popIn 0.22s ease-out;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--accent);
+      padding: 4px 8px;
+      border-radius: 99px;
+    }
+
+    .modal-close {
+      border: none;
+      background: #e4e1d9;
+      color: var(--ink);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .modal-rules {
+      margin: 0 0 18px;
+      padding: 14px 16px 14px 28px;
+      background: #e4e1d9;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .modal-cta {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--key-dark);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #090a0d;
+    }
+
+    .modal-cta:hover {
+      background: #2b303a;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 620px) {
+      .console {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="console">
+    <!-- Left OLED Display Deck -->
+    <section class="deck-left">
+      <div class="brand">
+        <span class="brand-dot">TACTILE // 01</span>
+        <span>DUAL-DECK CALC</span>
+      </div>
+
+      <div class="oled" aria-label="Calculator display">
+        <div class="oled-meta">
+          <span>PRECISION UNIT</span>
+          <span id="oled-status">READY</span>
+        </div>
+        <div id="display" class="oled-value">0</div>
+      </div>
+
+      <div class="spec-strip">
+        <span>INPUT: TACTILE</span>
+        <span>STATUS: ONLINE</span>
+      </div>
+    </section>
+
+    <!-- Right Keypad & Swapping Operator Rail -->
+    <section class="deck-right">
+      <div class="pad-grid">
+        <button type="button" class="key num" data-num="7">7</button>
+        <button type="button" class="key num" data-num="8">8</button>
+        <button type="button" class="key num" data-num="9">9</button>
+
+        <button type="button" class="key num" data-num="4">4</button>
+        <button type="button" class="key num" data-num="5">5</button>
+        <button type="button" class="key num" data-num="6">6</button>
+
+        <button type="button" class="key num" data-num="1">1</button>
+        <button type="button" class="key num" data-num="2">2</button>
+        <button type="button" class="key num" data-num="3">3</button>
+
+        <button type="button" class="key num key-zero" data-num="0">0</button>
+        <button type="button" id="btn-dot" class="key">.</button>
+
+        <div id="action-row" class="action-row">
+          <button type="button" id="btn-clear" class="key key-clear">AC</button>
+          <button type="button" id="btn-equals" class="key key-equals">=</button>
+        </div>
+      </div>
+
+      <div class="op-rail">
+        <div class="rail-tag">Operators</div>
+        <div id="operators" class="op-list">
+          <button type="button" class="key key-op" data-op="+">+</button>
+          <button type="button" class="key key-op" data-op="-">−</button>
+          <button type="button" class="key key-op" data-op="*">×</button>
+          <button type="button" class="key key-op" data-op="/">÷</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Opening Pop-up Instructions Modal -->
+  <div id="intro-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-tag">Quick Start Notice</span>
+        <button type="button" id="modal-close" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <h2 id="modal-title" class="modal-title">How TACTILE // 01 Works</h2>
+      <ul class="modal-rules">
+        <li><strong>Multi-Tap Digits:</strong> Click digit <strong>N</strong> exactly <strong>N times</strong> to type it (e.g. click <strong>5</strong> five times, <strong>0</strong> ten times). Click counts stay hidden.</li>
+        <li><strong>Swapping Signs &amp; Keys:</strong> Operators (<strong>+ − × ÷</strong>) and <strong>AC / =</strong> swap positions every <strong>2 seconds</strong>.</li>
+        <li><strong>Evasive AC &amp; =:</strong> Trying to click <strong>AC</strong> or <strong>=</strong> makes it dodge your cursor for a random <strong>5–12 seconds</strong> before unlocking.</li>
+      </ul>
+      <button type="button" id="modal-start" class="modal-cta">Got It — Start Calculating</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+    const oledStatus = document.getElementById("oled-status");
+    const clearBtn = document.getElementById("btn-clear");
+    const equalsBtn = document.getElementById("btn-equals");
+    const opButtons = Array.from(document.querySelectorAll(".key-op"));
+
+    const OP_SYMBOLS = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+
+    let expression = "";
+    let justSolved = false;
+    const clickCounts = {};
+    let actionsSwapped = false;
+
+    function updateDisplay(text) {
+      if (!text) {
+        display.textContent = "0";
+        return;
+      }
+      display.textContent = text
+        .replace(/\*/g, "×")
+        .replace(/\//g, "÷");
+    }
+
+    // Require clicking digit N exactly N times (0 requires 10 clicks) without showing count
+    function handleNumberClick(btn) {
+      const num = Number(btn.dataset.num);
+      const required = num === 0 ? 10 : num;
+      const current = (clickCounts[num] || 0) + 1;
+
+      if (current < required) {
+        clickCounts[num] = current;
+        return;
+      }
+
+      clickCounts[num] = 0;
+      if (justSolved) {
+        expression = "";
+        justSolved = false;
+      }
+
+      expression += String(num);
+      oledStatus.textContent = "INPUT";
+      updateDisplay(expression);
+    }
+
+    function handleOperatorClick(btn) {
+      const op = btn.dataset.op;
+
+      if (!expression) {
+        if (op === "-") {
+          expression = "-";
+          justSolved = false;
+          oledStatus.textContent = "NEGATIVE";
+          updateDisplay(expression);
+        } else {
+          oledStatus.textContent = "ENTER DIGIT";
+        }
+        return;
+      }
+
+      justSolved = false;
+      if (expression === "-" && op !== "-") return;
+
+      const last = expression.slice(-1);
+      expression = "+-*/".includes(last) ? expression.slice(0, -1) + op : expression + op;
+      oledStatus.textContent = `OP: ${OP_SYMBOLS[op]}`;
+      updateDisplay(expression);
+    }
+
+    function handleDotClick() {
+      if (justSolved) {
+        expression = "";
+        justSolved = false;
+      }
+
+      const currentNum = expression.split(/[+\-*/]/).pop();
+      if (currentNum.includes(".")) return;
+
+      expression += currentNum === "" ? "0." : ".";
+      updateDisplay(expression);
+    }
+
+    function solveExpression() {
+      if (!expression || expression === "-") return;
+
+      const cleanExpr = "+-*/".includes(expression.slice(-1))
+        ? expression.slice(0, -1)
+        : expression;
+
+      if (!/^-?[0-9]+(\.[0-9]*)?(e[+-]?[0-9]+)?([+\-*/][0-9]+(\.[0-9]*)?(e[+-]?[0-9]+)?)*$/.test(cleanExpr)) {
+        expression = "";
+        justSolved = false;
+        oledStatus.textContent = "ERROR";
+        updateDisplay("ERROR");
+        return;
+      }
+
+      try {
+        const result = Function('"use strict"; return (' + cleanExpr + ")")();
+        if (!Number.isFinite(result)) {
+          expression = "";
+          justSolved = false;
+          oledStatus.textContent = "DIV BY 0";
+          updateDisplay("UNDEFINED");
+          return;
+        }
+
+        expression = String(Number(result.toFixed(8)));
+        justSolved = true;
+        oledStatus.textContent = "SOLVED";
+        updateDisplay(expression);
+      } catch {
+        expression = "";
+        justSolved = false;
+        oledStatus.textContent = "SYNTAX ERR";
+        updateDisplay("ERROR");
+      }
+    }
+
+    function clearExpression() {
+      expression = "";
+      justSolved = false;
+      Object.keys(clickCounts).forEach((k) => {
+        clickCounts[k] = 0;
+      });
+      oledStatus.textContent = "CLEARED";
+      updateDisplay("0");
+    }
+
+    // Dodge cursor for a random 5s..12s window when user tries to click AC or =
+    function makeEvasive(btn, onConfirmClick) {
+      const state = {
+        phase: "armed", // "armed" -> "evading" -> "unlocked"
+        timerId: null,
+        lastX: 0,
+        lastY: 0
+      };
+
+      function jumpAway() {
+        let nextX, nextY, dist;
+        do {
+          nextX = Math.round((Math.random() * 2 - 1) * 110);
+          nextY = Math.round(Math.random() * 160 - 125);
+          dist = Math.hypot(nextX - state.lastX, nextY - state.lastY);
+        } while (dist < 75);
+
+        state.lastX = nextX;
+        state.lastY = nextY;
+        btn.style.transform = `translate(${nextX}px, ${nextY}px)`;
+      }
+
+      function triggerEvasion(e) {
+        if (state.phase === "unlocked") return;
+
+        if (e) e.preventDefault();
+
+        if (state.phase === "armed") {
+          state.phase = "evading";
+          btn.classList.add("is-evading");
+
+          // Random 5 to 12 seconds before allowing the click
+          const duration = 5000 + Math.random() * 7000;
+          state.timerId = setTimeout(() => {
+            state.phase = "unlocked";
+            state.lastX = 0;
+            state.lastY = 0;
+            btn.classList.remove("is-evading");
+            btn.style.transform = "";
+          }, duration);
+        }
+
+        jumpAway();
+      }
+
+      btn.addEventListener("pointerenter", triggerEvasion);
+      btn.addEventListener("pointerdown", (e) => {
+        if (state.phase !== "unlocked") triggerEvasion(e);
+      });
+
+      btn.addEventListener("click", (e) => {
+        if (state.phase !== "unlocked") {
+          triggerEvasion(e);
+          return;
+        }
+
+        onConfirmClick();
+        state.phase = "armed";
+      });
+    }
+
+    // Swap operators and swap AC / = positions every 2 seconds without dropping events
+    function swapControls() {
+      const ops = opButtons.map((btn) => btn.dataset.op);
+      const before = ops.join("");
+
+      do {
+        for (let i = ops.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ops[i], ops[j]] = [ops[j], ops[i]];
+        }
+      } while (ops.join("") === before);
+
+      opButtons.forEach((btn, idx) => {
+        const op = ops[idx];
+        btn.dataset.op = op;
+        btn.textContent = OP_SYMBOLS[op];
+      });
+
+      // Swap AC and = positions via CSS order so listeners & transforms stay intact
+      actionsSwapped = !actionsSwapped;
+      clearBtn.style.order = actionsSwapped ? "2" : "1";
+      equalsBtn.style.order = actionsSwapped ? "1" : "2";
+    }
+
+    document.querySelectorAll(".num").forEach((btn) => {
+      btn.addEventListener("click", () => handleNumberClick(btn));
+    });
+
+    opButtons.forEach((btn) => {
+      btn.addEventListener("click", () => handleOperatorClick(btn));
+    });
+
+    document.getElementById("btn-dot").addEventListener("click", handleDotClick);
+
+    makeEvasive(clearBtn, clearExpression);
+    makeEvasive(equalsBtn, solveExpression);
+
+    setInterval(swapControls, 2000);
+
+    // Opening pop-up modal dismiss controls
+    const introModal = document.getElementById("intro-modal");
+    function closeIntroModal() {
+      introModal.hidden = true;
+    }
+
+    document.getElementById("modal-close").addEventListener("click", closeIntroModal);
+    document.getElementById("modal-start").addEventListener("click", closeIntroModal);
+    introModal.addEventListener("click", (e) => {
+      if (e.target === introModal) closeIntroModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !introModal.hidden) closeIntroModal();
+    });
+  </script>
+</body>
+</html>

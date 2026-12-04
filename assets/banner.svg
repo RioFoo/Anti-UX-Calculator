@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" role="img" aria-label="TACTILE // 01 — Difficult Webpage Calculator">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d2129"/>
+      <stop offset="100%" stop-color="#111317"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff5722"/>
+      <stop offset="100%" stop-color="#ff8a50"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="260" rx="20" fill="url(#bgGrad)"/>
+  <rect x="24" y="24" width="912" height="212" rx="16" fill="#0d1014" stroke="#2a2f3a" stroke-width="1.5"/>
+
+  <!-- Status LED + Brand -->
+  <circle cx="58" cy="60" r="6" fill="#ff5722"/>
+  <text x="76" y="65" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="3">TACTILE // 01  •  DIFFICULT WEBPAGE</text>
+
+  <!-- Main Title -->
+  <text x="52" y="132" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="44" font-weight="800">Precision Anti-UX Calculator</text>
+  <text x="52" y="168" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600">Accurate math engine wrapped in intentionally hostile ergonomics.</text>
+
+  <!-- Feature Pills -->
+  <rect x="52" y="190" width="172" height="28" rx="14" fill="url(#accentGrad)"/>
+  <text x="138" y="209" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="700">MULTI-TAP DIGITS</text>
+
+  <rect x="238" y="190" width="184" height="28" rx="14" fill="#1d2026" stroke="#34d399" stroke-width="1.2"/>
+  <text x="330" y="209" text-anchor="middle" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="700">2S SILENT SWAPPING</text>
+
+  <rect x="436" y="190" width="214" height="28" rx="14" fill="#1d2026" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="543" y="209" text-anchor="middle" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="700">5–12S EVASIVE AC &amp; =</text>
+
+  <!-- Decorative OLED readout on right -->
+  <rect x="706" y="64" width="204" height="132" rx="12" fill="#161b22" stroke="#2d333b" stroke-width="1.5"/>
+  <text x="722" y="88" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">OLED // READY</text>
+  <text x="892" y="148" text-anchor="end" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="34" font-weight="700">42.0</text>
+  <rect x="722" y="166" width="80" height="16" rx="6" fill="#fee2e2"/>
+  <text x="762" y="178" text-anchor="middle" fill="#b91c1c" font-family="-apple-system, sans-serif" font-size="10" font-weight="800">AC</text>
+  <rect x="810" y="166" width="80" height="16" rx="6" fill="#ff5722"/>
+  <text x="850" y="178" text-anchor="middle" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="11" font-weight="800">=</text>
+</svg>
